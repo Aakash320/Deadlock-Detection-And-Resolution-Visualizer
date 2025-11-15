@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deadlock Detection & Resolution Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Deadlock Detection & Resolution Visualizer</h1>
+            <p class="subtitle">Real-time Operating System Process Management</p>
+        </header>
+
+        <!-- Resource Configuration -->
+        <section class="config-section">
+            <div class="section-header">
+                <h2>Resource Configuration</h2>
+                <div class="step-number">1</div>
+            </div>
+            <div class="section-content">
+                <div class="form-group">
+                    <label>Number of Resource Types:</label>
+                    <input type="number" id="numResources" min="1" max="10" value="3">
+                    <button onclick="initializeResources()" class="btn-primary">Initialize Resources</button>
+                </div>
+                <div id="resourceInputs" class="resource-grid"></div>
+            </div>
+        </section>
+
+        <!-- Process Creation -->
+        <section class="config-section">
+            <div class="section-header">
+                <h2>Process Management</h2>
+                <div class="step-number">2</div>
+            </div>
+            <div class="section-content">
+                <div class="button-group">
+                    <button onclick="showManualForm()" class="btn-secondary">Create Manual Process</button>
+                    <button onclick="createAutomaticProcess()" class="btn-secondary">Create Automatic Process</button>
+                </div>
+                
+                <div id="manualForm" class="manual-form" style="display: none;">
+                    <h3>Manual Process Creation</h3>
+                    <div id="manualInputs" class="manual-grid"></div>
+                    <div class="form-actions">
+                        <button onclick="createManualProcess()" class="btn-primary">Create Process</button>
+                        <button onclick="hideManualForm()" class="btn-cancel">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deadlock Status -->
+        <section class="status-section">
+            <div class="section-header">
+                <h2>System Status</h2>
+                <div class="step-number">3</div>
+            </div>
+            <div class="section-content">
+                <div id="deadlockStatus" class="status-box">
+                    <div class="status-indicator">
+                        <div class="status-icon"></div>
+                        <div>
+                            <span class="status-label">Current Status:</span>
+                            <span id="statusText" class="status-text">No Deadlock Detected</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="resolve-controls">
+                    <label for="resolveMethod">Resolution Method:</label>
+                    <select id="resolveMethod" class="method-select">
+                        <option value="kill">Kill Process</option>
+                        <option value="preempt">Preempt Resource</option>
+                    </select>
+                    <button id="resolveBtn" onclick="resolveDeadlock()" class="btn-resolve" disabled>Resolve Deadlock</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Table -->
+        <section class="table-section">
+            <div class="section-header">
+                <h2>Process Table</h2>
+                <div class="step-number">4</div>
+            </div>
+            <div class="section-content">
+                <div class="table-container">
+                    <table id="processTable">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Allocated Resources</th>
+                                <th>Total Requested</th>
+                                <th>Remaining Requested</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processTableBody">
+                            <tr>
+                                <td colspan="5" class="empty-table">No processes created yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resource Allocation Graph -->
+        <section class="graph-section">
+            <div class="section-header">
+                <h2>Resource Allocation Graph</h2>
+                <div class="step-number">5</div>
+            </div>
+            <div class="section-content">
+                <div class="canvas-container">
+                    <canvas id="ragCanvas" width="800" height="600"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/processes.js"></script>
+    <script src="js/graph.js"></script>
+</body>
+</html>
